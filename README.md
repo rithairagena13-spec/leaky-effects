@@ -1,166 +1,148 @@
-# Hello React — Developer Profile Page
+# 🌿 Safe Effects Dashboard
 
-## 1. Project Overview
+A React learning project demonstrating how to use `useEffect` safely through cleanup functions, dependency arrays, event listeners, timers, and asynchronous API requests.
 
-Hello React is a responsive developer profile page built with React, Vite, and Tailwind CSS v4.
+## 📌 About the Project
 
-The project demonstrates how to create reusable React components, pass information through props, and display dynamic content using JavaScript's `.map()` method.
+The **Safe Effects Dashboard** was built as part of the React learning journey to understand how React Effects work and how to prevent common problems such as memory leaks, stale state, unnecessary Effect executions, and outdated API responses.
 
-## 2. Technologies Used
+The project provides interactive examples that demonstrate how to manage side effects correctly in React applications.
 
-- React — building reusable user interface components.
-- Vite — project setup and development server.
-- Tailwind CSS v4 — styling and responsive layouts.
-- JavaScript (JSX) — application logic and component structure.
-- React Developer Tools — inspecting the component tree and props.
-- Git and GitHub — version control and project hosting.
+## ✨ Features
 
-## 3. Project Setup
+### 1. One-Second Counter
+- Uses `setInterval()` to update the counter every second.
+- Uses a functional state updater to prevent stale state.
+- Cleans up the interval using `clearInterval()` when the component unmounts.
 
-We started by creating a new Vite project named `hello-react`.
+### 2. Live Window Width
+- Tracks the browser window width.
+- Updates automatically when the browser is resized.
+- Removes the resize event listener during cleanup.
 
-```bash
-npm create vite@latest hello-react
+### 3. User Details Fetching
+- Fetches user information from JSONPlaceholder.
+- Provides loading, success, and error states.
+- Uses `AbortController` to cancel outdated requests when the selected user changes.
+
+### 4. Document Title
+- Dynamically updates the browser tab title.
+- Uses a dependency array to respond to product name changes.
+- Restores the previous title during cleanup.
+
+### 5. Room Connection
+- Demonstrates how to manage Effect dependencies.
+- Creates configuration objects inside the Effect.
+- Uses the primitive `roomId` value as its dependency to prevent unnecessary Effect restarts.
+
+### 6. Component Visibility
+- Allows users to show and hide the timer and window-width components.
+- Demonstrates component mounting and unmounting.
+- Makes Effect setup and cleanup behavior easy to observe.
+
+## 🛠️ Technologies Used
+
+- React
+- JavaScript (ES6+)
+- Vite
+- Tailwind CSS utility classes
+- CSS
+- React Hooks (`useState` and `useEffect`)
+- JSONPlaceholder API
+- Git and GitHub
+
+## 📂 Project Structure
+
+```text
+src/
+├── components/
+│   └── safe-effects/
+│       ├── Timer.jsx
+│       ├── WindowWidth.jsx
+│       ├── UserDetails.jsx
+│       ├── ProductTitle.jsx
+│       ├── RoomConnection.jsx
+│       └── SafeEffectsDashboard.jsx
+│
+├── App.css
+├── App.jsx
+├── index.css
+└── main.jsx
 ```
 
-We selected React and JavaScript, then installed the project dependencies.
+## 🚀 Getting Started
+
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### 1. Clone the repository
 
 ```bash
-cd hello-react
+git clone https://github.com/rithairagena13-spec/leaky-effects.git
+```
+
+### 2. Navigate into the project
+
+```bash
+cd leaky-effects
+```
+
+### 3. Install dependencies
+
+```bash
 npm install
 ```
 
-Next, we installed Tailwind CSS v4 and its Vite plugin.
-
-```bash
-npm install tailwindcss @tailwindcss/vite
-```
-
-We configured the Tailwind plugin in `vite.config.js` and added the Tailwind import to `src/index.css`.
-
-```css
-@import "tailwindcss";
-```
-
-Finally, we started the development server.
+### 4. Start the development server
 
 ```bash
 npm run dev
 ```
 
-## 4. Project Structure
+Open the local URL provided by Vite in your browser.
 
-We organized the application into reusable components inside `src/components/`.
+## 🧠 Key React Concepts Practised
 
-```text
-hello-react/
-├── src/
-│   ├── components/
-│   │   ├── Navbar.jsx
-│   │   ├── ProfileHeader.jsx
-│   │   ├── SkillList.jsx
-│   │   └── ProjectCard.jsx
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── index.html
-├── package.json
-├── vite.config.js
-└── README.md
-```
+- Effect setup and cleanup.
+- Dependency arrays.
+- Functional state updates.
+- Preventing stale closures.
+- Managing event listeners.
+- Cleaning up intervals.
+- Handling asynchronous requests.
+- Cancelling outdated fetch requests.
+- Component mounting and unmounting.
+- Understanding React StrictMode behavior.
 
-## 5. Building the Components
+## 🧪 How to Test the Dashboard
 
-We created four reusable components:
+1. Allow the counter to increase for a few seconds.
+2. Click **Hide Components** and inspect the browser console for cleanup messages.
+3. Click **Show Components** and observe the Effects starting again.
+4. Resize the browser to test the window-width listener.
+5. Quickly switch between users to observe request cancellation.
+6. Change the product name and check the browser tab title.
+7. Switch between rooms and inspect the console logs.
 
-1. **Navbar:** Displays the brand name and navigation links.
-2. **ProfileHeader:** Displays the developer's name, role, location, biography, and a link to the projects section.
-3. **SkillList:** Displays the developer's technical skills.
-4. **ProjectCard:** Displays individual projects, their descriptions, and technologies used.
+## 🎯 Learning Objective
 
-Each component was created in its own JSX file and imported into `App.jsx`.
+The main objective of this project is to develop a strong understanding of React's `useEffect` Hook and learn how to manage side effects responsibly.
 
-## 6. Passing Data Through Props
+By practising cleanup functions and dependency management, developers can build more reliable, predictable, and efficient React applications.
 
-We used props to pass information from the parent component (`App`) to reusable child components.
+## 👩‍💻 Author
 
-For example, `ProfileHeader` receives:
+**Ritha Iragena**
 
-- `name`
-- `role`
-- `city`
-- `bio`
+Frontend Development Learner
 
-The `SkillList` component receives an array of skills.
+SheCanCODE – Igire Rwanda
 
-The `ProjectCard` component receives project information such as its title, description, technologies, and number.
+---
 
-This makes the components reusable and keeps the application organized.
-
-## 7. Displaying Dynamic Content with map()
-
-We used JavaScript's `.map()` method to display multiple skills and project cards from arrays.
-
-We also added unique keys to the rendered elements to help React identify each item.
-
-For example:
-
-```jsx
-{projects.map((project) => (
-  <ProjectCard
-    key={project.number}
-    number={project.number}
-    title={project.title}
-    description={project.description}
-    technologies={project.technologies}
-  />
-))}
-```
-
-## 8. Styling and Responsiveness
-
-We used Tailwind CSS utility classes to style the page.
-
-The design includes:
-
-- A clean and modern layout.
-- Violet accent colors.
-- Responsive spacing and typography.
-- Project cards arranged in a responsive grid.
-- Hover transitions on interactive elements.
-
-## 9. Testing with React Developer Tools
-
-We opened the application in the browser and used React Developer Tools to inspect the component tree.
-
-We selected the `ProjectCard` component and inspected its props.
-
-We confirmed that the component received project information, including the technologies array.
-
-This helped us understand how React components are rendered and how data is passed between components.
-
-## 10. Running and Building the Project
-
-To start the development server:
-
-```bash
-npm run dev
-```
-
-To create a production build:
-
-```bash
-npm run build
-```
-
-To preview the production build locally:
-
-```bash
-npm run preview
-```
-
-## 11. Conclusion
-
-Through this project, we practiced creating a React application with Vite, configuring Tailwind CSS v4, building reusable functional components, passing props, rendering arrays with `.map()`, and inspecting components using React Developer Tools.
-
-The project strengthened our understanding of React fundamentals and component-based development.
+*Built with React, curiosity, and a commitment to learning.* 🌱
